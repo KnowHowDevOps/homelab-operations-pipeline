@@ -38,7 +38,6 @@ steps:
   - name: build-container
     image: docker:cli
     commands:
-      - cp /app/maven-settings.xml ./maven-settings.xml
       - docker build
         -f Dockerfile
         --build-arg VCS_REFERENCE=${DRONE_COMMIT}
@@ -83,7 +82,6 @@ steps:
   - name: build-container
     image: docker:cli
     commands:
-      - cp /app/maven-settings.xml ./maven-settings.xml
       - docker build
         -f Dockerfile
         --build-arg VCS_REFERENCE=${DRONE_COMMIT}
