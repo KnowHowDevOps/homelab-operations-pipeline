@@ -20,11 +20,18 @@ node:
 steps:
   - name: build-container
     image: docker:cli
+    environment:
+      NEXUS_DEPLOYER_USERNAME:
+        from_secret: NEXUS_DEPLOYER_USERNAME
+      NEXUS_DEPLOYER_PASSWORD:
+        from_secret: NEXUS_DEPLOYER_PASSWORD
     commands:
       - docker build
         -f Dockerfile
         --build-arg VCS_REFERENCE=${DRONE_COMMIT}
         --build-arg BUILD_VERSION_REFERENCE=${DRONE_BRANCH}
+        --build-arg NEXUS_USERNAME=$NEXUS_DEPLOYER_USERNAME
+        --build-arg NEXUS_PASSWORD=$NEXUS_DEPLOYER_PASSWORD
         -t iqkv/docintelligence-salesroom-service:latest
         .
 
